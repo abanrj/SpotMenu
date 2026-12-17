@@ -12,6 +12,7 @@ struct MenuBarPreferencesView: View {
         model.title = "Ut Sit Amet Justo Efficitur, Imperdiet Elit Sit Amet"
         model.isPlaying = true
         model.isLiked = true
+        model.image = Image(nsImage: NSApplication.shared.applicationIconImage)
         return model
     }()
 
@@ -135,6 +136,33 @@ struct MenuBarPreferencesView: View {
                                     }
                                 }
                             ))
+
+                            Toggle("Display Album Art", isOn: Binding(
+                                get: { model.showAlbumArt },
+                                set: { newValue in
+                                    withAnimation(.easeInOut(duration: 0.2)) {
+                                        model.showAlbumArt = newValue
+                                    }
+                                }
+                            ))
+
+                            if model.showAlbumArt {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    HStack {
+                                        Text("Album Art Size")
+                                        Spacer()
+                                        Text("\(Int(model.albumArtSize)) × \(Int(model.albumArtSize)) pt")
+                                            .foregroundStyle(.secondary)
+                                            .font(.caption)
+                                    }
+                                    Slider(
+                                        value: $model.albumArtSize,
+                                        in: 8...32,
+                                        step: 1
+                                    )
+                                }
+                                .transition(.opacity.combined(with: .move(edge: .top)))
+                            }
                         } header: {
                             Text("Icons")
                         } footer: {
@@ -220,7 +248,10 @@ struct MenuBarPreferencesView: View {
                                     musicPlayerPreferencesModel: musicPlayerPreferencesModel,
                                     playbackModel: playbackModel
                                 )
-                                .frame(width: model.maxStatusItemWidth, height: 22)
+                                .frame(
+                                    width: model.maxStatusItemWidth,
+                                    height: max(22, model.showAlbumArt ? model.albumArtSize + 4 : 0)
+                                )
                                 .background(Color.gray.opacity(0.1))
                                 .cornerRadius(6)
                                 .overlay(

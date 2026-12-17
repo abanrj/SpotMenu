@@ -306,6 +306,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusItemModel.isPlaying = playbackModel.isPlaying
         statusItemModel.isLiked = playbackModel.isLiked
         statusItemModel.playerIconName = playbackModel.playerIconName
+        statusItemModel.imageURL = playbackModel.imageURL
+        statusItemModel.image = playbackModel.image
 
         // Update width immediately and synchronously after model changes
         StatusItemConfigurator.updateWidth(

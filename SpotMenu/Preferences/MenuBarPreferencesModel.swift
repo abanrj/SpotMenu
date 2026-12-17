@@ -112,6 +112,17 @@ class MenuBarPreferencesModel: ObservableObject {
             )
         }
     }
+    @Published var showAlbumArt: Bool {
+        didSet {
+            UserDefaults.standard.set(showAlbumArt, forKey: "menuBar.showAlbumArt")
+        }
+    }
+    /// Width and height of the menu bar album art, in points.
+    @Published var albumArtSize: CGFloat {
+        didSet {
+            UserDefaults.standard.set(albumArtSize, forKey: "menuBar.albumArtSize")
+        }
+    }
     @Published var compactView: Bool {
         didSet {
             UserDefaults.standard.set(
@@ -206,6 +217,9 @@ class MenuBarPreferencesModel: ObservableObject {
             ?? true
         showAppIcon =
             defaults.object(forKey: "menuBar.showAppIcon") as? Bool ?? true
+        showAlbumArt = defaults.bool(forKey: "menuBar.showAlbumArt")
+        albumArtSize =
+            defaults.object(forKey: "menuBar.albumArtSize") as? CGFloat ?? 16
         compactView =
             defaults.object(forKey: "menuBar.compactView") as? Bool ?? true
         maxStatusItemWidth =

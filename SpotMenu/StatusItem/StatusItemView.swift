@@ -32,6 +32,10 @@ struct StatusItemView: View {
                     .clipShape(Circle())
             }
 
+            if displayOptions.showAlbumArt {
+                albumArt
+            }
+
             if displayOptions.showHeartIcon {
                 Image(systemName: "heart.fill")
                     .renderingMode(.template)
@@ -70,6 +74,27 @@ struct StatusItemView: View {
 
             }
         }
+    }
+
+    /// Spotify gives a URL and Apple Music an image; the frame stays the same
+    /// while the URL loads, so the item's width does not jump.
+    private var albumArt: some View {
+        let size = menuBarPreferencesModel.albumArtSize
+        return Group {
+            if let url = model.imageURL {
+                AsyncImage(url: url) { phase in
+                    if case .success(let image) = phase {
+                        image.resizable().scaledToFill()
+                    } else {
+                        Color.secondary.opacity(0.3)
+                    }
+                }
+            } else if let image = model.image {
+                image.resizable().scaledToFill()
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: size / 6))
     }
 }
 

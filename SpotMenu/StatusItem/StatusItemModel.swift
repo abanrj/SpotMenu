@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import SwiftUI
 
 class StatusItemModel: ObservableObject {
     @Published var artist: String = ""
@@ -7,9 +8,12 @@ class StatusItemModel: ObservableObject {
     @Published var isPlaying: Bool = false
     @Published var isLiked: Bool? = nil
     @Published var playerIconName: String = "SpotifyIcon"
+    @Published var imageURL: URL? = nil
+    @Published var image: Image? = nil
 
     struct DisplayOptions {
         let showIcon: Bool
+        let showAlbumArt: Bool
         let showHeartIcon: Bool
         let showMusicIcon: Bool
         let showCompact: Bool
@@ -50,12 +54,17 @@ class StatusItemModel: ObservableObject {
         let isTextDisplayEnabled = showArtist || showTitle
         let showText = hasTextContent && isTextDisplayEnabled
 
+        let showAlbumArt =
+            menuBarPreferencesModel.showAlbumArt
+            && (imageURL != nil || image != nil)
+
         let showIcon =
             menuBarPreferencesModel.showAppIcon
-            || (!showMusicIcon && !showHeartIcon && !showText)
+            || (!showAlbumArt && !showMusicIcon && !showHeartIcon && !showText)
 
         return DisplayOptions(
             showIcon: showIcon,
+            showAlbumArt: showAlbumArt,
             showHeartIcon: showHeartIcon,
             showMusicIcon: showMusicIcon,
             showCompact: showCompact,

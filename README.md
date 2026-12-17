@@ -92,6 +92,7 @@ Configure display options:
 
 - Show/hide artist and song title
 - Show playing icon, liked icon, app icon
+- Show album art, with an adjustable size (8–32pt)
 - Compact view mode
 - Max width (40–300pt)
 
