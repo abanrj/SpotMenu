@@ -12,7 +12,7 @@ struct MenuBarPreferencesView: View {
         model.title = "Ut Sit Amet Justo Efficitur, Imperdiet Elit Sit Amet"
         model.isPlaying = true
         model.isLiked = true
-        model.image = Image(nsImage: NSApplication.shared.applicationIconImage)
+        model.artwork = Image(nsImage: NSApplication.shared.applicationIconImage)
         return model
     }()
 

@@ -8,8 +8,7 @@ class StatusItemModel: ObservableObject {
     @Published var isPlaying: Bool = false
     @Published var isLiked: Bool? = nil
     @Published var playerIconName: String = "SpotifyIcon"
-    @Published var imageURL: URL? = nil
-    @Published var image: Image? = nil
+    @Published var artwork: Image? = nil
 
     struct DisplayOptions {
         let showIcon: Bool
@@ -56,7 +55,7 @@ class StatusItemModel: ObservableObject {
 
         let showAlbumArt =
             menuBarPreferencesModel.showAlbumArt
-            && (imageURL != nil || image != nil)
+            && artwork != nil
 
         let showIcon =
             menuBarPreferencesModel.showAppIcon

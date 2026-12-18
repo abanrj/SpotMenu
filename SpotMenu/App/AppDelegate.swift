@@ -17,6 +17,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var menuBarPreferencesModelCancellable: AnyCancellable?
     var isUsingCustomStatusView = false
     let liveActivityArtwork = LiveActivityArtwork()
+    private let menuBarArtwork = MenuBarArtwork()
     private let liveActivityScrubber = LiveActivityScrubber()
     private var scroll = (text: "", step: 0, steps: 0)
     private var scrolling: Task<Void, Error>?
@@ -306,8 +307,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusItemModel.isPlaying = playbackModel.isPlaying
         statusItemModel.isLiked = playbackModel.isLiked
         statusItemModel.playerIconName = playbackModel.playerIconName
-        statusItemModel.imageURL = playbackModel.imageURL
-        statusItemModel.image = playbackModel.image
+        if menuBarPreferencesModel.showAlbumArt {
+            menuBarArtwork.update(for: playbackModel)
+        }
+        statusItemModel.artwork = menuBarArtwork.image
 
         // Update width immediately and synchronously after model changes
         StatusItemConfigurator.updateWidth(
